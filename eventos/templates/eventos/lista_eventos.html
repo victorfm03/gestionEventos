@@ -1,0 +1,17 @@
+{% extends 'eventos/base.html' %}
+{% block contenido %}
+    <h1>Lista de Eventos</h1>
+    <h2>Filtro</h2>
+    <form action="" method="GET">
+        <label for="nombre">Nombre</label>
+        <input type="text" name="nombre" id="nombre" value="{{nombre}}">
+        <button type="submit">Filtrar</button>
+    </form>
+    <ul>
+        {% for evento in eventos %}
+            <li><a href="{% url 'editar_evento' pk=evento.pk %}">{{ evento.nombre }}</a></li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'nuevoevento' %}" target="_blank" rel="noopener noreferrer">Nuevo evento</a>
+{% endblock %}

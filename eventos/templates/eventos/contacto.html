@@ -1,0 +1,35 @@
+{% extends 'eventos/base.html'%}
+
+{% block contenido %}
+
+<h1>Nuevo Contacto</h1>
+
+ <form action="" method="post">
+    {% csrf_token %}
+    {{ formulario.as_p }}
+
+
+    <button type="submit">Crear Contacto</button>
+    <a href="{% url 'lista_eventos' %}" target="_blank" rel="noopener noreferrer">volver</a>
+
+    <!-- <p>
+        <label for="nombre">Nombre:</label>
+        <input type="text" name="nombre" id="nombre">
+    </p>
+
+    <p>
+        <label for="direccion">Direccion:</label>
+        <input type="text" name="direccion" id="direccion">
+    </p>
+
+    <p>
+        <label for="aforo">Aforo:</label>
+        <input type="number" name="aforo" id="aforo">
+    </p>
+
+    <button type="submit">crear</button>-->
+</form>
+
+{{mensaje}}
+
+{% endblock %}
